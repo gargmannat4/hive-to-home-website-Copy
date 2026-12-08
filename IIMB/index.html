@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hive to Home — A Little Wild. A Little Sweet.</title>
+  <meta
+    name="description"
+    content="Hive to Home — Untouched, unadulterated honey from Malegaon, India. A grandfather's passion brought home one golden spoonful at a time."
+  />
+
+  <!-- Editorial & Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Golden Thread -->
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress__bar" id="scrollProgressBar"></span>
+  </div>
+
+  <!-- Site-Wide Precision Animated Bee Cursor (Desktop Pointer) -->
+  <div class="bee-cursor" id="beeCursor" aria-hidden="true">
+    <svg class="bee-cursor__svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Precision nectar click-tip anchored at (4,4) -->
+      <circle cx="5" cy="5" r="2.6" fill="#F5B82E" stroke="#321C16" stroke-width="1.2" />
+      <!-- Bee body oriented toward top-left pointer tip -->
+      <g transform="translate(24,24) rotate(-42) translate(-24,-24)">
+        <!-- Left & Right Translucent Fluttering Wings -->
+        <ellipse class="bee-cursor__wing bee-cursor__wing--top" cx="25" cy="14" rx="5.5" ry="10.5" transform="rotate(24 25 14)" fill="rgba(255,247,232,0.82)" stroke="#D98B16" stroke-width="1" />
+        <ellipse class="bee-cursor__wing bee-cursor__wing--bottom" cx="28" cy="34" rx="5" ry="9.5" transform="rotate(-24 28 34)" fill="rgba(255,247,232,0.78)" stroke="#D98B16" stroke-width="1" />
+        <!-- Stinger -->
+        <path d="M39 24 L44 24" stroke="#321C16" stroke-width="2" stroke-linecap="round" />
+        <!-- Striped Abdomen -->
+        <ellipse cx="31" cy="24" rx="9" ry="6.6" fill="#F5B82E" stroke="#321C16" stroke-width="1.6" />
+        <path d="M27 18.2 C28.5 22 28.5 26 27 29.8" stroke="#321C16" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M32 18 C33.5 22 33.5 26 32 30" stroke="#321C16" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M36.5 19.8 C37.5 22.5 37.5 25.5 36.5 28.2" stroke="#321C16" stroke-width="2.2" stroke-linecap="round" />
+        <!-- Fuzzy Golden Thorax -->
+        <circle cx="20" cy="24" r="5.6" fill="#D98B16" stroke="#321C16" stroke-width="1.6" />
+        <!-- Head & Antennae -->
+        <circle cx="13.5" cy="24" r="4.1" fill="#321C16" />
+        <circle cx="12.5" cy="22.4" r="1.2" fill="#FFF7E8" />
+        <path d="M11.5 21 C8.5 18 6.5 17 5 17" stroke="#321C16" stroke-width="1.4" stroke-linecap="round" />
+        <path d="M11.5 27 C8.5 30 6.5 31 5 31" stroke="#321C16" stroke-width="1.4" stroke-linecap="round" />
+      </g>
+    </svg>
+  </div>
+  <div class="pollen-trail-layer" id="pollenTrailLayer" aria-hidden="true"></div>
+
+  <!-- Flying Jar / Droplet Layer for Add-to-Hive Journey -->
+  <div class="flight-layer" id="flightLayer" aria-hidden="true"></div>
+
+  <!-- Header Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a href="#hero" class="brand-logo" aria-label="Hive to Home — Return to top">
+        <img
+          src="assets/logo-light.png"
+          alt="Hive to Home logo"
+          class="brand-logo__img brand-logo__img--light"
+        />
+        <img
+          src="assets/logo-transparent.png"
+          alt=""
+          class="brand-logo__img brand-logo__img--dark"
+          aria-hidden="true"
+        />
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#legacy" class="site-nav__link">Our Legacy</a>
+        <a href="#hive" class="site-nav__link">The Hive</a>
+        <a href="#collection" class="site-nav__link">The Collection</a>
+        <a href="#journey" class="site-nav__link">Hive to Home</a>
+        <a href="#footer" class="site-nav__link">Connect</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <button
+          type="button"
+          class="basket-trigger"
+          id="basketTrigger"
+          aria-label="Open Your Hive Order Collector & Garden Journey"
+          aria-controls="basketDrawer"
+          aria-expanded="false"
+        >
+          <span class="basket-trigger__icon" aria-hidden="true">
+            <!-- Beehive Order Collector SVG -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 5h8" />
+              <path d="M6.5 8.5h11" />
+              <path d="M5.5 12h13" />
+              <path d="M6.5 15.5h11" />
+              <path d="M8.5 19h7" />
+              <path d="M10.2 19v-3a1.8 1.8 0 0 1 3.6 0v3" fill="currentColor" fill-opacity="0.28" />
+              <path d="M12 2.5c3.5 0 6.5 3.6 6.5 9.5 0 4.5-2.6 7-6.5 7s-6.5-2.5-6.5-7c0-5.9 3-9.5 6.5-9.5Z" />
+            </svg>
+          </span>
+          <span class="basket-trigger__label">Your Hive</span>
+          <span class="basket-trigger__count" id="headerBasketCount">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-controls="mobileNav"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <div class="mobile-nav__backdrop" id="mobileNavBackdrop"></div>
+    <div class="mobile-nav__panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+      <div class="mobile-nav__top">
+        <img src="assets/logo-light.png" alt="Hive to Home" class="mobile-nav__logo" />
+        <button type="button" class="mobile-nav__close" id="mobileNavClose" aria-label="Close navigation menu">
+          &times;
+        </button>
+      </div>
+      <nav class="mobile-nav__links" aria-label="Mobile links">
+        <a href="#hero" class="mobile-nav__link">01 · The Opening</a>
+        <a href="#legacy" class="mobile-nav__link">02 · Our Legacy</a>
+        <a href="#hive" class="mobile-nav__link">03 · Enter the Honeycomb</a>
+        <a href="#collection" class="mobile-nav__link">04 · The Golden Collection</a>
+        <a href="#journey" class="mobile-nav__link">05 · Hive to Your Home</a>
+        <a href="#footer" class="mobile-nav__link">06 · Stay Connected</a>
+      </nav>
+      <div class="mobile-nav__footer">
+        <p class="mobile-nav__tagline">A little wild. A little sweet.</p>
+        <p class="mobile-nav__location">Malegaon, India</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- =========================================================
+         SCENE 01 · OPENING SANCTUARY — THE LIVING HONEY GARDEN & HIVE
+         ========================================================= -->
+    <section class="hero" id="hero" aria-label="Hive to Home opening sanctuary">
+      <!-- Layered Sunlit Honey Garden Backdrop + Sunbeams + Botanical Light -->
+      <div class="hero__bg-wrap" aria-hidden="true">
+        <img
+          src="assets/garden-landscape.jpg"
+          alt=""
+          class="hero__bg-photo"
+          data-parallax="0.14"
+        />
+        <div class="hero__amber-wash"></div>
+        <div class="hero__sunbeams"></div>
+        <div class="hero__honeycomb-veil"></div>
+        <div class="hero__sun-glow"></div>
+      </div>
+
+      <!-- Signature Uneven 3D Organic Honey Curtain + Interactive Drip-to-Jar Strands -->
+      <div class="honey-canopy" id="heroHoneyCurtain" aria-hidden="true">
+        <svg
+          class="honey-canopy__svg"
+          viewBox="0 0 1440 340"
+          preserveAspectRatio="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="topHoneyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#C97E08" />
+              <stop offset="32%" stop-color="#F5B82E" />
+              <stop offset="72%" stop-color="#FFD44D" />
+              <stop offset="100%" stop-color="#FFF0A6" />
+            </linearGradient>
+            <linearGradient id="topHoneyDeep" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9A5406" />
+              <stop offset="56%" stop-color="#D98B16" />
+              <stop offset="100%" stop-color="#F5B82E" />
+            </linearGradient>
+            <filter id="honey3D" x="-10%" y="-10%" width="120%" height="135%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blurAlpha" />
+              <feSpecularLighting
+                in="blurAlpha"
+                surfaceScale="6.5"
+                specularConstant="1.15"
+                specularExponent="28"
+                lighting-color="#FFFBE0"
+                result="specOut"
+              >
+                <feDistantLight azimuth="225" elevation="54" />
+              </feSpecularLighting>
+              <feComposite in="specOut" in2="SourceAlpha" operator="in" result="specClip" />
+              <feComposite in="SourceGraphic" in2="specClip" operator="arithmetic" k1="0" k2="1" k3="0.6" k4="0" result="litHoney" />
+              <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#221008" flood-opacity="0.44" />
+            </filter>
+          </defs>
+
+          <!-- Text-Aware Uneven Back Honey Curtain (Ultra-short over hive-to-home logo & headline, Long only in gaps!) -->
+          <path
+            class="honey-canopy__wave honey-canopy__wave--back"
+            fill="url(#topHoneyDeep)"
+            opacity="0.82"
+            d="M0,0 L1440,0 L1440,68 C1422,68 1408,58 1396,86 C1382,118 1384,218 1378,262 C1374,282 1360,282 1356,260 C1348,202 1344,72 1308,46 C1274,22 1244,54 1216,74 C1196,88 1184,56 1164,42 C1136,24 1102,44 1082,78 C1060,114 1054,244 1050,322 C1048,338 1034,338 1032,320 C1026,232 1018,74 982,46 C944,18 908,48 880,68 C858,84 842,42 812,38 C778,34 756,118 746,198 C740,248 740,278 726,288 C712,296 708,246 702,196 C692,112 674,36 628,32 C590,28 574,40 544,40 C512,40 492,22 450,26 C414,30 394,42 360,38 C324,34 300,20 262,26 C228,32 206,38 176,32 C144,26 110,18 82,28 C52,38 30,22 0,30 Z"
+          />
+
+          <!-- Text-Aware Uneven Front 3D Honey Curtain (Clears logo & headline completely, Extra-Long over gaps & jars) -->
+          <path
+            class="honey-canopy__wave honey-canopy__wave--front"
+            fill="url(#topHoneyGrad)"
+            filter="url(#honey3D)"
+            d="M0,0 L1440,0 L1440,50 C1422,50 1408,44 1394,72 C1380,104 1380,206 1374,252 C1370,270 1358,270 1354,248 C1346,192 1342,56 1306,32 C1272,10 1244,42 1214,60 C1194,72 1184,42 1164,28 C1136,12 1102,32 1080,64 C1058,96 1052,232 1046,314 C1044,330 1032,330 1030,312 C1024,224 1016,58 980,32 C942,6 908,34 880,52 C858,66 842,26 812,24 C778,22 756,104 744,186 C738,236 738,266 724,274 C710,282 706,234 700,184 C690,98 672,22 628,18 C590,14 574,26 544,26 C512,26 492,12 450,16 C414,20 394,28 360,24 C324,20 300,10 262,16 C228,22 206,24 176,18 C144,12 110,10 82,18 C52,26 30,14 0,20 Z"
+          />
+
+          <!-- Specular Wet-Gloss Highlights Along Open-Space Long Strands -->
+          <g fill="rgba(255, 253, 242, 0.7)">
+            <!-- Center Open-Gap Long Strand -->
+            <path d="M718,128 C715,176 715,230 720,256 C724,256 725,188 723,128 Z" opacity="0.74" />
+            <ellipse cx="722" cy="264" rx="4" ry="7.5" transform="rotate(-15 722 264)" />
+            <!-- Extra-Long Pouring Strand Directly Over Centerpiece Jar -->
+            <path d="M1033,144 C1030,206 1030,270 1035,298 C1039,298 1040,220 1038,144 Z" opacity="0.78" />
+            <ellipse cx="1036" cy="310" rx="4.5" ry="8.5" transform="rotate(-15 1036 310)" />
+            <!-- Far-Right Open-Space Long Strand -->
+            <path d="M1360,126 C1357,172 1357,216 1362,238 C1366,238 1367,182 1365,126 Z" opacity="0.72" />
+            <ellipse cx="1363" cy="246" rx="4" ry="7.2" transform="rotate(-16 1363 246)" />
+          </g>
+        </svg>
+
+        <!-- Interactive Hanging Honey Droplets (Tap/Click to Drop Honey!) -->
+        <button type="button" class="honey-droplet honey-droplet--1" aria-label="Drip honey droplet" tabindex="-1"></button>
+        <button type="button" class="honey-droplet honey-droplet--2" id="heroPourTip" aria-label="Drip golden honey straight into the jar" tabindex="-1"></button>
+        <button type="button" class="honey-droplet honey-droplet--3" aria-label="Drip honey droplet" tabindex="-1"></button>
+      </div>
+
+      <!-- Falling Honey Droplet Animation Layer (Curtain -> Jar!) -->
+      <div class="hero-drip-layer" id="heroDripLayer" aria-hidden="true"></div>
+
+      <!-- Ambient Floating Honey Pollen & Blossom Petals -->
+      <div class="hero__particles" aria-hidden="true" id="heroParticles">
+        <span class="light-orb light-orb--1" data-parallax="-0.22"></span>
+        <span class="light-orb light-orb--2" data-parallax="0.28"></span>
+        <span class="light-orb light-orb--3" data-parallax="-0.16"></span>
+        <span class="hero-petal hero-petal--1"></span>
+        <span class="hero-petal hero-petal--2"></span>
+        <span class="hero-petal hero-petal--3"></span>
+      </div>
+
+      <div class="hero__container">
+        <!-- LEFT COLUMN: LUXURIOUS EDITORIAL STORY & LIVE JAR SELECTOR -->
+        <div class="hero__content">
+          <h1 class="hero__title">
+            <span class="hero__title-line">A Little Wild.</span>
+            <span class="hero__title-line">A Little Sweet.</span>
+            <span class="hero__title-line hero__title-line--accent">From Hive to Home.</span>
+          </h1>
+
+          <p class="hero__subtitle">
+            Untouched, unadulterated nectar harvested across sunlit blossoms in Malegaon &mdash; poured pure from the golden comb into timeless glass jars.
+          </p>
+
+          <!-- Live Interactive Jar Size Switcher Right in the Sanctuary -->
+          <div class="hero-jar-bar" role="group" aria-label="Select honey jar size">
+            <span class="hero-jar-bar__label">Select Jar:</span>
+            <div class="hero-jar-bar__pills" id="heroJarSwitcher">
+              <button type="button" class="hero-size-pill is-active" data-hero-jar="500g">500g Home</button>
+              <button type="button" class="hero-size-pill" data-hero-jar="250g">250g Little</button>
+              <button type="button" class="hero-size-pill" data-hero-jar="75g">75g Tiny</button>
+            </div>
+          </div>
+
+          <div class="hero__actions">
+            <button type="button" class="btn btn--primary" id="heroOpenGardenBtn">
+              <span class="btn__sheen" aria-hidden="true"></span>
+              <span>ROAM THE HONEY GARDEN</span>
+              <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <a href="#hive" class="btn btn--secondary" id="enterHiveBtn">
+              <span>ENTER THE HIVE</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: INTERACTIVE 3-JAR LUXURY GARDEN SHOWCASE (HONEY DRIPS LAND HERE!) -->
+        <div class="hero__stage" id="heroStage">
+          <div class="hero__halo" aria-hidden="true"></div>
+
+          <div class="hero-sanctuary" data-parallax="0.08">
+            <svg class="hero-sanctuary__arch" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="250" cy="245" r="204" stroke="rgba(255, 240, 166, 0.28)" stroke-width="1.5" stroke-dasharray="6 8" />
+              <polygon points="250,28 442,138 442,354 250,464 58,354 58,138" stroke="rgba(245, 184, 46, 0.26)" stroke-width="1.4" />
+              <!-- Soft Wildflower Garden Rim at Base -->
+              <path d="M56 394 C140 364, 360 364, 446 394 C390 434, 120 434, 56 394 Z" fill="rgba(54, 84, 29, 0.68)" />
+              <path d="M88 388 C165 370, 335 370, 416 390" stroke="#749E3F" stroke-width="4" stroke-linecap="round" />
+              <g transform="translate(105,384)">
+                <ellipse cx="0" cy="-13" rx="4.5" ry="10" fill="#FFF7E8" />
+                <ellipse cx="11" cy="-6" rx="4.5" ry="10" transform="rotate(55 11 -6)" fill="#FFF7E8" />
+                <ellipse cx="11" cy="6" rx="4.5" ry="10" transform="rotate(120 11 6)" fill="#FFF7E8" />
+                <ellipse cx="0" cy="13" rx="4.5" ry="10" fill="#FFF7E8" />
+                <ellipse cx="-11" cy="6" rx="4.5" ry="10" transform="rotate(-120 -11 6)" fill="#FFF7E8" />
+                <ellipse cx="-11" cy="-6" rx="4.5" ry="10" transform="rotate(-55 -11 -6)" fill="#FFF7E8" />
+                <circle cx="0" cy="0" r="6.5" fill="#F5B82E" />
+              </g>
+              <g transform="translate(396,384)">
+                <circle cx="0" cy="-9" r="7.5" fill="#FFD1DC" />
+                <circle cx="8" cy="-2" r="7.5" fill="#FFC0D0" />
+                <circle cx="5" cy="8" r="7.5" fill="#FFD1DC" />
+                <circle cx="-5" cy="8" r="7.5" fill="#FFC0D0" />
+                <circle cx="-8" cy="-2" r="7.5" fill="#FFD1DC" />
+                <circle cx="0" cy="0" r="4.5" fill="#F5B82E" />
+              </g>
+              <g transform="translate(178,406)">
+                <circle cx="0" cy="0" r="8" fill="#F5B82E" /><circle cx="0" cy="0" r="3.5" fill="#B85C13" />
+              </g>
+              <g transform="translate(328,404)">
+                <circle cx="0" cy="0" r="8" fill="#FFF7E8" /><circle cx="0" cy="0" r="3.5" fill="#F5B82E" />
+              </g>
+            </svg>
+
+            <!-- Interactive 3D Honey Jar Botanical Stage (Real Depth, Glass Sheen & Caustic Light) -->
+            <div class="hero-jars-trio" id="heroJarsTrio">
+              <!-- Grounded 3D Circular Pedestal Base -->
+              <div class="hero-pedestal-stage" aria-hidden="true"></div>
+
+              <button
+                type="button"
+                class="hero-jar-slot hero-jar-slot--left"
+                data-hero-slot="250g"
+                aria-label="Spotlight 250g Little Jar"
+              >
+                <span class="hero-jar-3d hero-jar-3d--side">
+                  <img src="assets/jar-250g.png" alt="Hive to Home 250g honey jar" />
+                  <span class="hero-jar-glass-sheen" aria-hidden="true"></span>
+                </span>
+                <span class="hero-jar-contact" aria-hidden="true"></span>
+                <span class="hero-jar-slot__tag">250g</span>
+              </button>
+
+              <div class="hero__jar-pedestal hero-jar-slot hero-jar-slot--center" id="heroJarPedestal" data-hero-slot="500g">
+                <div class="hero-jar-backlight" aria-hidden="true"></div>
+                <div class="hero-jar-splash-target" id="heroJarSplashTarget" aria-hidden="true"></div>
+                <div class="hero-jar-3d hero-jar-3d--center" id="heroJar3dCenter">
+                  <img
+                    src="assets/jar-500g.png"
+                    alt="Hive to Home 500g honey jar"
+                    class="hero__jar-img"
+                    id="heroJarImg"
+                  />
+                  <span class="hero-jar-glass-sheen" aria-hidden="true"></span>
+                </div>
+                <div class="hero__jar-glow" aria-hidden="true"></div>
+                <div class="hero-jar-card">
+                  <div>
+                    <strong id="heroJarTitle">THE HOME JAR</strong>
+                    <span id="heroJarWeight">500g &middot; &#8377;500 &middot; Malegaon Origin</span>
+                  </div>
+                  <button type="button" class="hero-jar-card__add" id="heroQuickAddBtn">
+                    + Add to Hive
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="hero-jar-slot hero-jar-slot--right"
+                data-hero-slot="75g"
+                aria-label="Spotlight 75g Tiny Treat"
+              >
+                <span class="hero-jar-3d hero-jar-3d--side">
+                  <img src="assets/jar-75g.png?v=2" alt="Hive to Home 75g honey jar" />
+                  <span class="hero-jar-glass-sheen" aria-hidden="true"></span>
+                </span>
+                <span class="hero-jar-contact" aria-hidden="true"></span>
+                <span class="hero-jar-slot__tag">75g</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mouse-Responsive Queen Honeybee (Crisp Animated SVG) -->
+          <div class="hero__bee-rig" id="heroBeeRig" aria-hidden="true">
+            <svg class="hero__bee-svg" viewBox="0 0 92 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse class="hero-bee-wing hero-bee-wing--back" cx="44" cy="22" rx="13" ry="18" transform="rotate(-22 44 22)" fill="rgba(255,247,232,0.8)" stroke="#D98B16" stroke-width="1.4" />
+              <ellipse class="hero-bee-wing hero-bee-wing--front" cx="35" cy="25" rx="11" ry="17" transform="rotate(14 35 25)" fill="rgba(255,247,232,0.9)" stroke="#D98B16" stroke-width="1.4" />
+              <path d="M16 42 L9 43" stroke="#321C16" stroke-width="2.6" stroke-linecap="round" />
+              <ellipse cx="36" cy="42" rx="19" ry="13.5" fill="#F5B82E" stroke="#321C16" stroke-width="2.2" />
+              <path d="M26 29.5 C30 37 30 47 26 54.5" stroke="#321C16" stroke-width="4" stroke-linecap="round" />
+              <path d="M36 28.5 C40 37 40 47 36 55.5" stroke="#321C16" stroke-width="4.2" stroke-linecap="round" />
+              <path d="M46 31 C49 38 49 46 46 53" stroke="#321C16" stroke-width="3.6" stroke-linecap="round" />
+              <circle cx="58" cy="42" r="10" fill="#D98B16" stroke="#321C16" stroke-width="2.2" />
+              <circle cx="70" cy="41" r="7.5" fill="#321C16" />
+              <circle cx="72" cy="38.2" r="2.2" fill="#FFF7E8" />
+              <path d="M73 34 C77 28 82 26 85 26" stroke="#321C16" stroke-width="2" stroke-linecap="round" />
+              <path d="M76 36 C81 31 86 31 88 32" stroke="#321C16" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <!-- Floating Inspect Action Pill -->
+          <button type="button" class="hero__jar-badge" id="heroInspectBtn">
+            <span class="hero__jar-badge-dot" aria-hidden="true"></span>
+            <span>Quick View &amp; Story</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- HONEY CURTAIN TRANSITION #1: Hero -> Cream Legacy (3D Golden Viscous Drips) -->
+      <div class="curtain-divider curtain-divider--hero-to-cream" aria-hidden="true">
+        <svg viewBox="0 0 1440 245" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="heroCurtainCream" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D98B16" stop-opacity="0.98" />
+              <stop offset="48%" stop-color="#F5B82E" stop-opacity="0.96" />
+              <stop offset="100%" stop-color="#FFE996" stop-opacity="0.95" />
+            </linearGradient>
+          </defs>
+          <!-- Warm cream rising beneath extra-deep 3D honey drips -->
+          <path
+            fill="#FFF7E8"
+            d="M0,56 C78,56 100,174 126,174 C152,174 170,46 254,46 C322,46 336,216 364,216 C392,216 408,50 492,50 C562,50 574,162 602,162 C630,162 652,44 734,44 C808,44 822,226 850,226 C878,226 900,52 982,52 C1054,52 1068,174 1096,174 C1124,174 1148,48 1226,48 C1296,48 1310,202 1338,202 C1366,202 1396,86 1440,86 L1440,245 L0,245 Z"
+          />
+          <!-- 3D Viscous golden drip curtain -->
+          <path
+            fill="url(#heroCurtainCream)"
+            filter="url(#honey3D)"
+            d="M0,0 L1440,0 L1440,80 C1396,80 1368,196 1338,196 C1308,196 1296,42 1226,42 C1148,42 1126,168 1096,168 C1066,168 1054,46 982,46 C902,46 882,220 850,220 C818,220 808,38 734,38 C652,38 632,156 602,156 C572,156 562,44 492,44 C412,44 394,210 364,210 C334,210 322,40 254,40 C178,40 156,168 126,168 C96,168 78,50 0,50 Z"
+          />
+          <!-- Gloss highlights inside bottom drips -->
+          <path fill="rgba(255,253,242,0.58)" d="M359,122 C356,158 356,192 361,203 C364,203 365,164 363,122 Z" />
+          <path fill="rgba(255,253,242,0.62)" d="M845,126 C842,166 842,202 847,213 C850,213 851,172 849,126 Z" />
+          <path fill="rgba(255,253,242,0.56)" d="M1333,122 C1330,154 1330,180 1335,190 C1338,190 1339,158 1337,122 Z" />
+          <!-- Hanging detached 3D beads -->
+          <ellipse cx="364" cy="227" rx="8.5" ry="11" fill="#F5B82E" />
+          <circle cx="361.5" cy="223" r="2.2" fill="#FFFDF2" />
+          <ellipse cx="850" cy="235" rx="7.5" ry="8" fill="#FFD24C" />
+          <circle cx="848" cy="232" r="1.8" fill="#FFFDF2" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 02 · THE FAMILY LEGACY — EMOTIONAL EDITORIAL HEART
+         ========================================================= -->
+    <section class="legacy" id="legacy" aria-labelledby="legacyHeading">
+      <div class="legacy__botanical-bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="legacy__grid">
+          <div class="legacy__editorial reveal-up">
+            <p class="section-eyebrow">Our Family Legacy &middot; Malegaon, India</p>
+            <h2 class="legacy__headline" id="legacyHeading">
+              Some things are too precious to leave behind.
+            </h2>
+
+            <blockquote class="legacy__quote">
+              <p>
+                &ldquo;What started as our grandfathers passion has now become a purpose. We are giving that legacy a name, an identity, and a new life.&rdquo;
+              </p>
+              <p>
+                &ldquo;At Hive to Home, we bring you honey that is untouched, unadulterated, and true to its origin just the way it should be.&rdquo;
+              </p>
+            </blockquote>
+
+            <div class="legacy__pillars" id="legacyPillars">
+              <button type="button" class="pillar-card is-active" data-legacy-pillar="0">
+                <span class="pillar-card__num">01</span>
+                <div>
+                  <h3>Family Roots</h3>
+                  <p>A cherished grandfather&rsquo;s passion carried forward with care and respect.</p>
+                </div>
+              </button>
+              <button type="button" class="pillar-card" data-legacy-pillar="1">
+                <span class="pillar-card__num">02</span>
+                <div>
+                  <h3>Untouched Origin</h3>
+                  <p>Unadulterated honey kept true to its natural origin in Malegaon, India.</p>
+                </div>
+              </button>
+            </div>
+            <p class="legacy__whisper" id="legacyWhisper" aria-live="polite">
+              Malegaon Harvest &mdash; Carried forward across generations with patient craft.
+            </p>
+          </div>
+
+          <div class="legacy__visuals reveal-up" id="legacyVisuals">
+            <figure class="legacy-frame legacy-frame--primary">
+              <img
+                src="assets/story-honeycomb-jar.jpg"
+                alt="Sunlit honey jar holding raw honeycomb surrounded by meadow flowers"
+                loading="lazy"
+              />
+              <figcaption>A little wild. A little sweet. &mdash; Pure origin.</figcaption>
+            </figure>
+
+            <figure class="legacy-frame legacy-frame--floating" data-parallax="-0.08">
+              <img
+                src="assets/bee-on-jar.jpg"
+                alt="Honeybee resting on a sunlit golden honey jar lid"
+                loading="lazy"
+              />
+            </figure>
+
+            <div class="legacy__seal" aria-hidden="true">
+              <span>HIVE</span>
+              <span>TO</span>
+              <span>HOME</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HONEY CURTAIN TRANSITION #2: Cream Legacy -> Deep Plum Honeycomb World (3D Liquid Gold) -->
+      <div class="curtain-divider curtain-divider--cream-to-hive" aria-hidden="true">
+        <svg viewBox="0 0 1440 240" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldenBridgeGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E59B14" />
+              <stop offset="50%" stop-color="#FFD24C" />
+              <stop offset="100%" stop-color="#F5B82E" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="105" width="1440" height="135" fill="#281923" />
+          <path
+            fill="#281923"
+            d="M0,74 C72,74 96,192 126,192 C156,192 170,58 242,58 C312,58 328,214 358,214 C388,214 404,64 484,64 C554,64 568,176 596,176 C624,176 642,56 722,56 C798,56 814,226 842,226 C870,226 890,62 972,62 C1044,62 1060,188 1088,188 C1116,188 1138,58 1214,58 C1286,58 1302,198 1330,198 C1358,198 1388,98 1440,98 L1440,240 L0,240 Z"
+          />
+          <path
+            fill="url(#goldenBridgeGrad)"
+            filter="url(#honey3D)"
+            d="M0,18 C72,18 96,144 126,144 C156,144 170,16 242,16 C312,16 328,170 358,170 C388,170 404,22 484,22 C554,22 568,132 596,132 C624,132 642,14 722,14 C798,14 814,182 842,182 C870,182 890,20 972,20 C1044,20 1060,144 1088,144 C1116,144 1138,18 1214,18 C1286,18 1302,154 1330,154 C1358,154 1388,58 1440,58 L1440,104 C1388,104 1358,204 1330,204 C1302,204 1286,64 1214,64 C1138,64 1116,194 1088,194 C1060,194 1044,68 972,68 C890,68 870,232 842,232 C814,232 798,62 722,62 C642,62 624,182 596,182 C568,182 554,70 484,70 C404,70 388,220 358,220 C328,220 312,64 242,64 C170,64 156,198 126,198 C96,198 72,80 0,80 Z"
+          />
+          <path
+            fill="#FFF7E8"
+            d="M0,0 L1440,0 L1440,58 C1388,58 1358,154 1330,154 C1302,154 1286,18 1214,18 C1138,18 1116,144 1088,144 C1060,144 1044,20 972,20 C890,20 870,182 842,182 C814,182 798,14 722,14 C642,14 624,132 596,132 C568,132 554,22 484,22 C404,22 388,170 358,170 C328,170 312,16 242,16 C170,16 156,144 126,144 C96,144 72,18 0,18 Z"
+          />
+          <ellipse cx="358" cy="228" rx="6.5" ry="8" fill="#FFD24C" />
+          <circle cx="356" cy="225" r="1.8" fill="#FFFDF2" />
+          <ellipse cx="842" cy="233" rx="6" ry="7.5" fill="#F5B82E" />
+          <circle cx="840" cy="230" r="1.6" fill="#FFFDF2" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 03 · THE HONEYCOMB WORLD — INTERACTIVE DISCOVERY
+         ========================================================= -->
+    <section class="hive-world" id="hive" aria-labelledby="hiveHeading">
+      <div class="hive-world__backdrop" aria-hidden="true">
+        <img src="assets/hive-tunnel.jpg" alt="" class="hive-world__photo" loading="lazy" />
+        <div class="hive-world__vignette"></div>
+      </div>
+
+      <div class="container hive-world__inner">
+        <div class="hive-world__header reveal-up">
+          <p class="section-eyebrow section-eyebrow--gold">Inside The Honeycomb &middot; Interactive Discovery</p>
+          <h2 class="hive-world__title" id="hiveHeading">
+            Step inside the living hive.
+          </h2>
+          <p class="hive-world__subtitle">
+            Each golden cell holds a chapter of Hive to Home. Hover to awaken the wax glow, and click any chamber to step inside.
+          </p>
+        </div>
+
+        <!-- Sculpted Layered Asymmetric Honeycomb Stage -->
+        <div class="honeycomb-stage" id="honeycombStage">
+          <div class="hive-lantern-glow" id="hiveLanternGlow" aria-hidden="true"></div>
+          <!-- Ambient decorative wax cells (depth layer) -->
+          <div class="hex-ambient hex-ambient--1" aria-hidden="true"></div>
+          <div class="hex-ambient hex-ambient--2" aria-hidden="true"></div>
+          <div class="hex-ambient hex-ambient--3" aria-hidden="true"></div>
+          <div class="hex-ambient hex-ambient--4" aria-hidden="true"></div>
+          <div class="hex-ambient hex-ambient--5" aria-hidden="true"></div>
+
+          <!-- 4 Interactive Story Cells -->
+          <button
+            type="button"
+            class="hex-cell hex-cell--1"
+            data-cell="beginning"
+            aria-label="Open cell 1: Our Beginning"
+          >
+            <span class="hex-cell__glow" aria-hidden="true"></span>
+            <span class="hex-cell__frame" aria-hidden="true"></span>
+            <span class="hex-cell__body">
+              <span class="hex-cell__index">01</span>
+              <span class="hex-cell__name">OUR BEGINNING</span>
+              <span class="hex-cell__hint">Grandfather&rsquo;s Passion</span>
+              <span class="hex-cell__cta">Open Chamber &rarr;</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="hex-cell hex-cell--2"
+            data-cell="honey"
+            aria-label="Open cell 2: The Honey"
+          >
+            <span class="hex-cell__glow" aria-hidden="true"></span>
+            <span class="hex-cell__frame" aria-hidden="true"></span>
+            <span class="hex-cell__body">
+              <span class="hex-cell__index">02</span>
+              <span class="hex-cell__name">THE HONEY</span>
+              <span class="hex-cell__hint">Untouched &amp; Unadulterated</span>
+              <span class="hex-cell__cta">Open Chamber &rarr;</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="hex-cell hex-cell--3"
+            data-cell="purpose"
+            aria-label="Open cell 3: Our Purpose"
+          >
+            <span class="hex-cell__glow" aria-hidden="true"></span>
+            <span class="hex-cell__frame" aria-hidden="true"></span>
+            <span class="hex-cell__body">
+              <span class="hex-cell__index">03</span>
+              <span class="hex-cell__name">OUR PURPOSE</span>
+              <span class="hex-cell__hint">A Legacy Reborn</span>
+              <span class="hex-cell__cta">Open Chamber &rarr;</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="hex-cell hex-cell--4"
+            data-cell="journey"
+            aria-label="Open cell 4: From Hive to Home"
+          >
+            <span class="hex-cell__glow" aria-hidden="true"></span>
+            <span class="hex-cell__frame" aria-hidden="true"></span>
+            <span class="hex-cell__body">
+              <span class="hex-cell__index">04</span>
+              <span class="hex-cell__name">FROM HIVE TO HOME</span>
+              <span class="hex-cell__hint">Malegaon to Your Table</span>
+              <span class="hex-cell__cta">Open Chamber &rarr;</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Live Hover Preview Strip inside Hive Sanctuary -->
+        <div class="hive-preview-bar" id="hiveHoverWhisper" aria-live="polite">
+          <span class="hive-preview-bar__dot" aria-hidden="true"></span>
+          <span>Hover a golden honeycomb cell to awaken its warmth, or click to enter the chamber.</span>
+        </div>
+
+        <!-- Interactive Discovery Panel (Revealed on Click) -->
+        <div
+          class="hive-panel"
+          id="hivePanel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="hivePanelTitle"
+          hidden
+        >
+          <div class="hive-panel__backdrop" id="hivePanelBackdrop"></div>
+          <div class="hive-panel__card">
+            <div class="hive-panel__media">
+              <img src="assets/story-honeycomb-jar.jpg" alt="" id="hivePanelImg" />
+              <span class="hive-panel__tag" id="hivePanelTag">01 &middot; CHAMBER</span>
+            </div>
+            <div class="hive-panel__content">
+              <div class="hive-panel__top">
+                <span class="hive-panel__eyebrow" id="hivePanelEyebrow">Our Beginning</span>
+                <button type="button" class="hive-panel__close" id="hivePanelClose" aria-label="Close chamber">
+                  Back to Hive &times;
+                </button>
+              </div>
+              <h3 class="hive-panel__title" id="hivePanelTitle">A Passion Born Years Ago</h3>
+              <p class="hive-panel__text" id="hivePanelText"></p>
+              <p class="hive-panel__note" id="hivePanelNote"></p>
+              <div class="hive-panel__footer">
+                <div class="hive-panel__nav">
+                  <button type="button" class="hive-panel__step" id="hivePrevBtn">&larr; Previous Cell</button>
+                  <button type="button" class="hive-panel__step" id="hiveNextBtn">Next Cell &rarr;</button>
+                </div>
+                <a href="#collection" class="btn btn--primary btn--sm" id="hivePanelCta">Explore the Jars</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HONEY CURTAIN TRANSITION #3: Dark Hive -> Cream Product Collection (Extra Drippy) -->
+      <div class="curtain-divider curtain-divider--hive-to-cream" aria-hidden="true">
+        <svg viewBox="0 0 1440 240" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hiveExitHoney" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D48806" />
+              <stop offset="48%" stop-color="#F5B82E" />
+              <stop offset="100%" stop-color="#FFE07D" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="95" width="1440" height="145" fill="#FFF7E8" />
+          <path
+            fill="url(#hiveExitHoney)"
+            filter="url(#honey3D)"
+            d="M0,0 L1440,0 L1440,86 C1400,86 1384,188 1352,188 C1320,188 1308,58 1230,58 C1152,58 1138,214 1106,214 C1074,214 1062,64 982,64 C902,64 888,184 854,184 C820,184 806,52 724,52 C642,52 628,224 596,224 C564,224 548,60 468,60 C388,60 374,192 342,192 C310,192 294,56 218,56 C146,56 132,174 102,174 C72,174 44,82 0,82 Z"
+          />
+          <path
+            fill="#281923"
+            d="M0,0 L1440,0 L1440,42 C1400,42 1384,136 1352,136 C1320,136 1308,22 1230,22 C1152,22 1138,162 1106,162 C1074,162 1062,28 982,28 C902,28 888,136 854,136 C820,136 806,18 724,18 C642,18 628,172 596,172 C564,172 548,26 468,26 C388,26 374,142 342,142 C310,142 294,24 218,24 C146,24 132,126 102,126 C72,126 44,44 0,44 Z"
+          />
+          <circle cx="596" cy="233" r="6" fill="#F5B82E" />
+          <circle cx="1106" cy="226" r="6" fill="#F5B82E" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 04 · THE GOLDEN COLLECTION — PRODUCT SHOWCASE
+         ========================================================= -->
+    <section class="collection" id="collection" aria-labelledby="collectionHeading">
+      <div class="container">
+        <div class="collection__intro">
+          <div class="collection__intro-text reveal-up">
+            <p class="section-eyebrow">The Golden Collection &middot; Confirmed Sizes</p>
+            <h2 class="collection__title" id="collectionHeading">
+              Pure origin, bottled in three timeless sizes.
+            </h2>
+            <p class="collection__lead">
+              Every jar of Hive to Home carries untouched honey from Malegaon, India. Choose a jar below to add it to your basket and watch it travel from our hive toward your home.
+            </p>
+            <div class="collection__size-pills" role="group" aria-label="Quick focus jar size">
+              <button type="button" class="size-pill is-active" data-focus-product="500g">500g Home Jar</button>
+              <button type="button" class="size-pill" data-focus-product="250g">250g Little Jar</button>
+              <button type="button" class="size-pill" data-focus-product="75g">75g Tiny Treat</button>
+            </div>
+          </div>
+
+          <figure class="collection__family-frame reveal-up">
+            <img
+              src="assets/collection-original.jpg"
+              alt="The complete Hive to Home honey jar collection"
+              loading="lazy"
+            />
+            <figcaption>Actual Hive to Home jar family &mdash; A little wild. A little sweet.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid">
+          <!-- Product cards rendered and hydrated by script.js for interactive sync -->
+        </div>
+
+        <p class="collection__transparency-note">
+          Confirmed jar sizes and prices: 500g (&#8377;500), 250g (&#8377;250), and 75g (&#8377;150). Creative display names (&ldquo;The Home Jar&rdquo;, &ldquo;The Little Jar&rdquo;, &ldquo;The Tiny Treat&rdquo;) and tasting descriptions remain placeholders pending final owner confirmation.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 05 · FROM OUR HIVE TO YOUR HOME — THE BIG INTERACTION
+         ========================================================= -->
+    <section class="journey" id="journey" aria-labelledby="journeyHeading">
+      <div class="container">
+        <div class="journey__header reveal-up">
+          <p class="section-eyebrow">The Signature Experience</p>
+          <h2 class="journey__title" id="journeyHeading">
+            From our hive to your home.
+          </h2>
+          <p class="journey__subtitle">
+            A little life begins in the hive. A little sweetness finds its way home. Add any jar to watch the journey unfold &mdash; or preview a flight right now.
+          </p>
+        </div>
+
+        <!-- 4-Stage Interactive Narrative Strip -->
+        <div class="journey-track" id="journeyTrack">
+          <!-- Curved golden flight SVG path connecting Hive -> Home -->
+          <svg class="journey-track__flight-svg" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              id="journeyFlightPath"
+              class="journey-track__path-bg"
+              d="M 80 78 C 280 14, 460 14, 620 56 C 780 94, 960 12, 1120 74"
+              fill="none"
+            />
+            <path
+              id="journeyFlightProgress"
+              class="journey-track__path-glow"
+              d="M 80 78 C 280 14, 460 14, 620 56 C 780 94, 960 12, 1120 74"
+              fill="none"
+            />
+          </svg>
+
+          <!-- Animated Traveling SVG Honeybee Courier -->
+          <div class="journey-courier" id="journeyCourier" aria-hidden="true">
+            <svg class="journey-courier__svg" viewBox="0 0 72 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse class="garden-bee-wing garden-bee-wing--back" cx="34" cy="17" rx="10" ry="14" transform="rotate(-18 34 17)" fill="rgba(255,247,232,0.85)" stroke="#D98B16" stroke-width="1.3" />
+              <ellipse class="garden-bee-wing garden-bee-wing--front" cx="26" cy="20" rx="9" ry="13" transform="rotate(14 26 20)" fill="rgba(255,247,232,0.92)" stroke="#D98B16" stroke-width="1.3" />
+              <path d="M12 33 L6 34" stroke="#321C16" stroke-width="2.2" stroke-linecap="round" />
+              <ellipse cx="28" cy="33" rx="15" ry="11" fill="#F5B82E" stroke="#321C16" stroke-width="1.8" />
+              <path d="M21 23 C24 29 24 37 21 43 M28 22 C31 29 31 37 28 44 M35 24 C38 30 38 36 35 42" stroke="#321C16" stroke-width="3.2" stroke-linecap="round" />
+              <circle cx="45" cy="33" r="8" fill="#D98B16" stroke="#321C16" stroke-width="1.8" />
+              <circle cx="54" cy="32" r="6" fill="#321C16" />
+              <circle cx="55.5" cy="30" r="1.8" fill="#FFF7E8" />
+            </svg>
+            <span class="journey-courier__drop"></span>
+          </div>
+
+          <div class="journey-stages">
+            <!-- Stage 1: Our Hive -->
+            <article class="journey-stage" data-stage="1">
+              <div class="journey-stage__media">
+                <img src="assets/hive-tunnel.jpg" alt="Inside the golden hive" loading="lazy" />
+                <span class="journey-stage__step">01</span>
+              </div>
+              <div class="journey-stage__body">
+                <h3>OUR HIVE</h3>
+                <p>Where golden nectar gathers inside sunlit wax cells, untouched and alive.</p>
+              </div>
+            </article>
+
+            <!-- Stage 2: The Garden -->
+            <article class="journey-stage" data-stage="2">
+              <div class="journey-stage__media">
+                <img src="assets/apiary-table.jpg" alt="Sunlit meadow garden with wildflowers, honeycomb, and honey jars" loading="lazy" />
+                <span class="journey-stage__step">02</span>
+              </div>
+              <div class="journey-stage__body">
+                <h3>THE GARDEN</h3>
+                <p>Wildflowers, sunlit warmth, and fresh jars waiting on the orchard table.</p>
+                <button type="button" class="journey-stage__action" id="gardenQuickAddBtn">
+                  Pick a 250g Jar +
+                </button>
+              </div>
+            </article>
+
+            <!-- Stage 3: The Journey -->
+            <article class="journey-stage" data-stage="3">
+              <div class="journey-stage__media journey-stage__media--drip">
+                <img src="assets/honey-drip-macro.jpg" alt="Golden honey dripping in warm light" loading="lazy" />
+                <span class="journey-stage__step">03</span>
+              </div>
+              <div class="journey-stage__body">
+                <h3>THE JOURNEY</h3>
+                <p id="journeyStatusText">
+                  Ready to carry golden honey from Malegaon directly toward your doorstep.
+                </p>
+                <button type="button" class="journey-stage__action" id="triggerJourneyBtn">
+                  Preview Hive-to-Home Flight
+                </button>
+              </div>
+            </article>
+
+            <!-- Stage 4: Your Home (Illustrated Animated Cottage House) -->
+            <article class="journey-stage journey-stage--home" id="homeDestinationCard" data-stage="4">
+              <div class="journey-stage__media journey-stage__media--cottage">
+                <svg class="stage-cottage-svg" viewBox="0 0 280 185" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Illustrated cozy home cottage in a flower garden">
+                  <defs>
+                    <linearGradient id="stageSky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FFE7A0" />
+                      <stop offset="70%" stop-color="#FFF7E8" />
+                      <stop offset="100%" stop-color="#EAD7B2" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="280" height="185" fill="url(#stageSky)" />
+                  <circle cx="52" cy="42" r="24" fill="#F5B82E" opacity="0.45" />
+                  <!-- Rolling green garden hills -->
+                  <path d="M0 142 Q75 120 155 138 T280 132 V185 H0 Z" fill="#5A7D32" />
+                  <path d="M0 158 Q140 142 280 158 V185 H0 Z" fill="#3B5323" />
+                  <!-- Chimney Smoke -->
+                  <circle class="house-smoke house-smoke--1" cx="198" cy="28" r="7" fill="rgba(255,255,255,0.85)" />
+                  <circle class="house-smoke house-smoke--2" cx="206" cy="16" r="9" fill="rgba(255,255,255,0.62)" />
+                  <!-- Cottage -->
+                  <rect x="186" y="34" width="22" height="38" rx="3" fill="#8C5332" stroke="#321C16" stroke-width="2" />
+                  <rect x="74" y="78" width="136" height="72" rx="6" fill="#FFF2D6" stroke="#321C16" stroke-width="2.5" />
+                  <path d="M56 84 L142 26 L228 84 Z" fill="#B85C13" stroke="#321C16" stroke-width="2.5" stroke-linejoin="round" />
+                  <path d="M68 80 L142 32 L216 80" stroke="#F5B82E" stroke-width="3" stroke-linecap="round" />
+                  <polygon points="142,42 154,49 154,63 142,70 130,63 130,49" fill="#F5B82E" stroke="#321C16" stroke-width="2" />
+                  <path d="M126 150 V108 C126 96 158 96 158 108 V150 Z" fill="#6F391D" stroke="#321C16" stroke-width="2.5" />
+                  <circle cx="151" cy="127" r="2.6" fill="#F5B82E" />
+                  <rect class="house-window" x="88" y="98" width="26" height="26" rx="4" fill="#D99B38" stroke="#321C16" stroke-width="2" />
+                  <rect class="house-window" x="170" y="98" width="26" height="26" rx="4" fill="#D99B38" stroke="#321C16" stroke-width="2" />
+                  <!-- Garden Flowers -->
+                  <circle cx="38" cy="158" r="6" fill="#FFF7E8" /><circle cx="38" cy="158" r="2.8" fill="#F5B82E" />
+                  <circle cx="58" cy="166" r="6.5" fill="#F5B82E" /><circle cx="58" cy="166" r="2.8" fill="#B85C13" />
+                  <circle cx="228" cy="160" r="6" fill="#FFD1DC" /><circle cx="228" cy="160" r="2.6" fill="#F5B82E" />
+                  <circle cx="248" cy="154" r="6.5" fill="#FFF7E8" /><circle cx="248" cy="154" r="2.8" fill="#F5B82E" />
+                </svg>
+                <span class="journey-stage__step">04</span>
+                <span class="home-lantern" id="homeLantern" aria-hidden="true"></span>
+              </div>
+              <div class="journey-stage__body">
+                <h3>YOUR HOME</h3>
+                <p id="homeDestinationStatus">
+                  Your home table is waiting &mdash; add a jar to light up the doorstep.
+                </p>
+                <button type="button" class="journey-stage__action journey-stage__action--gold" id="openBasketFromHomeBtn">
+                  Open Garden &amp; Hive (<span id="homeBasketCount">0</span>)
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- HONEY CURTAIN TRANSITION #4: Cream Journey -> Dark Chocolate Footer -->
+      <div class="curtain-divider curtain-divider--journey-to-footer" aria-hidden="true">
+        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="footerHoneyRim" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#E59B14" />
+              <stop offset="50%" stop-color="#FFD24C" />
+              <stop offset="100%" stop-color="#F5B82E" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="75" width="1440" height="85" fill="#321C16" />
+          <path
+            fill="url(#footerHoneyRim)"
+            filter="url(#honey3D)"
+            d="M0,34 C120,34 150,118 215,118 C280,118 300,38 390,38 C480,38 495,126 560,126 C625,126 650,30 740,30 C830,30 855,134 920,134 C985,134 1015,44 1105,44 C1195,44 1220,112 1280,112 C1340,112 1380,52 1440,52 L1440,86 C1380,86 1340,142 1280,142 C1220,142 1195,74 1105,74 C1015,74 985,154 920,154 C855,154 830,62 740,62 C650,62 625,148 560,148 C495,148 480,68 390,68 C300,68 280,140 215,140 C150,140 120,64 0,64 Z"
+          />
+          <path
+            fill="#FFF7E8"
+            d="M0,0 L1440,0 L1440,52 C1380,52 1340,112 1280,112 C1220,112 1195,44 1105,44 C1015,44 985,134 920,134 C855,134 830,30 740,30 C650,30 625,126 560,126 C495,126 480,38 390,38 C300,38 280,118 215,118 C150,118 120,34 0,34 Z"
+          />
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER — STAY CONNECTED & ENQUIRY
+       ========================================================= -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="assets/logo-light.png" alt="Hive to Home" class="footer__logo" />
+          <p class="footer__tagline">A little wild. A little sweet.</p>
+          <p class="footer__story-mini">
+            Born from a grandfather&rsquo;s passion in Malegaon, India. Honey that is untouched, unadulterated, and true to its origin.
+          </p>
+          <p class="footer__location">
+            <strong>Origin:</strong> Malegaon, Maharashtra, India
+          </p>
+          <button type="button" class="btn btn--primary footer__roam-btn" id="footerOpenGardenBtn">
+            Roam the Honey Garden &rarr;
+          </button>
+        </div>
+
+        <div class="footer__links">
+          <h3>Explore the Hive</h3>
+          <ul>
+            <li><a href="#hero">Opening Experience</a></li>
+            <li><a href="#legacy">Family Legacy</a></li>
+            <li><a href="#hive">Interactive Honeycomb</a></li>
+            <li><a href="#collection">The Golden Collection</a></li>
+            <li><a href="#journey">Hive to Home Journey</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__form-wrap">
+          <h3>Stay Connected</h3>
+          <p class="footer__form-sub">
+            Leave your contact for batch updates or jar enquiries (demo enquiry capture &mdash; owner confirmation active on WhatsApp).
+          </p>
+          <form class="connect-form" id="connectForm" novalidate>
+            <label for="connectName" class="sr-only">Your Name</label>
+            <input
+              type="text"
+              id="connectName"
+              name="name"
+              placeholder="Your name"
+              required
+              autocomplete="name"
+            />
+            <label for="connectContact" class="sr-only">Email or Phone</label>
+            <input
+              type="text"
+              id="connectContact"
+              name="contact"
+              placeholder="Email or WhatsApp number"
+              required
+            />
+            <button type="submit" class="btn btn--primary btn--full">Send Interest</button>
+            <p class="connect-form__feedback" id="connectFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; <span id="currentYear"></span> Hive to Home &middot; Malegaon, India. All rights reserved.</p>
+        <p class="footer__disclaimer">
+          Direct order enquiries go via WhatsApp to +91 7588825725 &mdash; live payment checkout is not enabled.
+        </p>
+        <button type="button" class="footer__dev-btn" id="footerDevTrackerBtn">
+          Developer Order Monitor (+91 9079230204)
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FULL-SCREEN INTERACTIVE ROAMABLE HONEY GARDEN CHECKOUT
+       ========================================================= -->
+  <aside
+    class="basket-drawer"
+    id="basketDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="basketDrawerTitle"
+    hidden
+  >
+    <div class="basket-drawer__backdrop" id="basketBackdrop"></div>
+    <div class="basket-drawer__panel">
+      <!-- Full-Screen Sunlit Flower Garden Background + Animated Petals & Flora -->
+      <div class="garden-stage-bg" aria-hidden="true">
+        <img src="assets/garden-landscape.jpg" alt="" class="garden-stage-bg__photo" id="gardenParallaxPhoto" />
+        <div class="garden-stage-bg__sunlight"></div>
+
+        <!-- Animated Floating Garden Petals & Pollen -->
+        <span class="garden-petal garden-petal--1"></span>
+        <span class="garden-petal garden-petal--2"></span>
+        <span class="garden-petal garden-petal--3"></span>
+        <span class="garden-petal garden-petal--4"></span>
+        <span class="garden-petal garden-petal--5"></span>
+        <span class="garden-petal garden-petal--6"></span>
+
+        <!-- Foreground Wildflower Botanical Framing -->
+        <svg class="garden-flora garden-flora--left" viewBox="0 0 280 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 240 C32 166, 56 118, 88 68" stroke="#5A7D32" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M56 240 C78 176, 110 138, 152 104" stroke="#6B913B" stroke-width="4" stroke-linecap="round" />
+          <path d="M106 240 C122 188, 146 160, 184 140" stroke="#5A7D32" stroke-width="3.5" stroke-linecap="round" />
+          <g transform="translate(88,68)">
+            <ellipse cx="0" cy="-18" rx="6.5" ry="14" fill="#FFF7E8" />
+            <ellipse cx="16" cy="-10" rx="6.5" ry="14" transform="rotate(55 16 -10)" fill="#FFF7E8" />
+            <ellipse cx="16" cy="10" rx="6.5" ry="14" transform="rotate(120 16 10)" fill="#FFF7E8" />
+            <ellipse cx="0" cy="18" rx="6.5" ry="14" fill="#FFF7E8" />
+            <ellipse cx="-16" cy="10" rx="6.5" ry="14" transform="rotate(-120 -16 10)" fill="#FFF7E8" />
+            <ellipse cx="-16" cy="-10" rx="6.5" ry="14" transform="rotate(-55 -16 -10)" fill="#FFF7E8" />
+            <circle cx="0" cy="0" r="9.5" fill="#F5B82E" />
+          </g>
+          <g transform="translate(152,104)">
+            <circle cx="0" cy="-13" r="10" fill="#F5B82E" />
+            <circle cx="12" cy="-4" r="10" fill="#D98B16" />
+            <circle cx="8" cy="11" r="10" fill="#F5B82E" />
+            <circle cx="-8" cy="11" r="10" fill="#D98B16" />
+            <circle cx="-12" cy="-4" r="10" fill="#F5B82E" />
+            <circle cx="0" cy="0" r="8.5" fill="#B85C13" />
+          </g>
+          <g transform="translate(184,140)">
+            <circle cx="0" cy="-10" r="8" fill="#FFD1DC" />
+            <circle cx="10" cy="-2" r="8" fill="#FFC0D0" />
+            <circle cx="6" cy="9" r="8" fill="#FFD1DC" />
+            <circle cx="-6" cy="9" r="8" fill="#FFC0D0" />
+            <circle cx="-10" cy="-2" r="8" fill="#FFD1DC" />
+            <circle cx="0" cy="0" r="5.5" fill="#F5B82E" />
+          </g>
+        </svg>
+
+        <svg class="garden-flora garden-flora--right" viewBox="0 0 280 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M254 240 C232 168, 206 118, 170 68" stroke="#5A7D32" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M210 240 C188 180, 158 142, 118 110" stroke="#6B913B" stroke-width="4" stroke-linecap="round" />
+          <path d="M162 240 C148 196, 126 172, 92 154" stroke="#5A7D32" stroke-width="3.5" stroke-linecap="round" />
+          <g transform="translate(170,68)">
+            <ellipse cx="0" cy="-17" rx="6" ry="13.5" fill="#FFF7E8" />
+            <ellipse cx="15" cy="-9" rx="6" ry="13.5" transform="rotate(55 15 -9)" fill="#FFF7E8" />
+            <ellipse cx="15" cy="9" rx="6" ry="13.5" transform="rotate(120 15 9)" fill="#FFF7E8" />
+            <ellipse cx="0" cy="17" rx="6" ry="13.5" fill="#FFF7E8" />
+            <ellipse cx="-15" cy="9" rx="6" ry="13.5" transform="rotate(-120 -15 9)" fill="#FFF7E8" />
+            <ellipse cx="-15" cy="-9" rx="6" ry="13.5" transform="rotate(-55 -15 -9)" fill="#FFF7E8" />
+            <circle cx="0" cy="0" r="9" fill="#F5B82E" />
+          </g>
+          <g transform="translate(118,110)">
+            <circle cx="0" cy="-12" r="9.5" fill="#FFE082" />
+            <circle cx="11" cy="-3" r="9.5" fill="#F5B82E" />
+            <circle cx="7" cy="10" r="9.5" fill="#D98B16" />
+            <circle cx="-7" cy="10" r="9.5" fill="#F5B82E" />
+            <circle cx="-11" cy="-3" r="9.5" fill="#FFE082" />
+            <circle cx="0" cy="0" r="8" fill="#B85C13" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Minimal Floating Top Garden Trail Bar -->
+      <header class="basket-drawer__header">
+        <div class="garden-hud-brand">
+          <p class="basket-drawer__eyebrow">Roam the Honey Garden</p>
+          <h2 class="basket-drawer__title" id="basketDrawerTitle">Hive &rarr; Meadow &rarr; Home</h2>
+        </div>
+
+        <div class="garden-steps-bar" role="tablist" aria-label="Roam garden stops">
+          <button type="button" class="garden-step-pill is-active" data-checkout-step="1">1. Hive</button>
+          <button type="button" class="garden-step-pill" data-checkout-step="2">2. Meadow</button>
+          <button type="button" class="garden-step-pill" data-checkout-step="3">3. Gate</button>
+          <button type="button" class="garden-step-pill" data-checkout-step="4">4. Home</button>
+        </div>
+
+        <div class="garden-hud-actions">
+          <button type="button" class="garden-dev-btn" id="gardenDevTrackerBtn" aria-label="Open Developer Order Updates">
+            <span>Order Updates</span>
+            <span class="garden-dev-btn__count" id="devLogBadgeCount">0</span>
+          </button>
+          <button type="button" class="basket-drawer__close" id="basketCloseBtn" aria-label="Return to website">
+            &times; Exit Garden
+          </button>
+        </div>
+      </header>
+
+      <!-- OPEN-AIR PANORAMIC ROAMABLE GARDEN WORLD -->
+      <div class="garden-roam-viewport" id="gardenRoamViewport" tabindex="0" aria-label="Scroll or drag horizontally to roam through the honey garden">
+        <div class="garden-world-canvas" id="gardenDiorama">
+          <!-- Panoramic Meadow Hills, Wildflowers & Sunlit Winding Path -->
+          <svg class="garden-panoramic-meadow" viewBox="0 0 1800 280" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0,126 C260,82 520,148 860,104 C1210,60 1510,132 1800,88 L1800,280 L0,280 Z" fill="#4B6E2A" opacity="0.86" />
+            <path d="M0,158 C320,122 650,180 1010,138 C1340,102 1580,158 1800,128 L1800,280 L0,280 Z" fill="#36541D" opacity="0.96" />
+            <!-- Winding Golden Garden Path -->
+            <path d="M120,214 C410,180 610,234 900,194 C1180,154 1390,224 1660,192" stroke="#D9A85B" stroke-width="26" stroke-linecap="round" fill="none" opacity="0.45" />
+            <path d="M120,214 C410,180 610,234 900,194 C1180,154 1390,224 1660,192" stroke="#F7E4BA" stroke-width="4" stroke-dasharray="14 14" stroke-linecap="round" fill="none" opacity="0.58" />
+            <!-- Meadow Wildflowers Dotted Along Path -->
+            <g transform="translate(115,172)"><circle r="11" fill="#FFF7E8" /><circle r="5" fill="#F5B82E" /></g>
+            <g transform="translate(290,206)"><circle r="12" fill="#F5B82E" /><circle r="5.5" fill="#B85C13" /></g>
+            <g transform="translate(455,176)"><circle r="10" fill="#FFD1DC" /><circle r="4.5" fill="#F5B82E" /></g>
+            <g transform="translate(595,212)"><circle r="12" fill="#FFF7E8" /><circle r="5.5" fill="#F5B82E" /></g>
+            <g transform="translate(770,174)"><circle r="11" fill="#FFE082" /><circle r="5" fill="#D98B16" /></g>
+            <g transform="translate(940,210)"><circle r="12" fill="#FFF7E8" /><circle r="5.5" fill="#F5B82E" /></g>
+            <g transform="translate(1095,168)"><circle r="12" fill="#F5B82E" /><circle r="5.5" fill="#B85C13" /></g>
+            <g transform="translate(1255,204)"><circle r="10" fill="#FFD1DC" /><circle r="4.5" fill="#F5B82E" /></g>
+            <g transform="translate(1420,176)"><circle r="11" fill="#FFF7E8" /><circle r="5" fill="#F5B82E" /></g>
+            <g transform="translate(1690,196)"><circle r="12" fill="#F5B82E" /><circle r="5.5" fill="#B85C13" /></g>
+          </svg>
+
+          <!-- Full-Width Curved Bee Flight Path SVG (aligns 12% -> 37% -> 63% -> 87%) -->
+          <svg class="garden-flight-svg" viewBox="0 0 1800 220" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path
+              d="M 216 142 C 390 48, 490 154, 666 98 C 840 44, 960 156, 1134 108 C 1295 62, 1410 152, 1566 122"
+              stroke="rgba(255, 247, 232, 0.58)"
+              stroke-width="3.5"
+              stroke-dasharray="9 9"
+            />
+            <path
+              id="gardenFlightLine"
+              d="M 216 142 C 390 48, 490 154, 666 98 C 840 44, 960 156, 1134 108 C 1295 62, 1410 152, 1566 122"
+              stroke="#F5B82E"
+              stroke-width="5.5"
+              stroke-linecap="round"
+              stroke-dasharray="1650"
+              stroke-dashoffset="1650"
+            />
+          </svg>
+
+          <!-- Animated SVG Carrier Bee flying from Hive -> Meadow -> Gate -> Home -->
+          <div class="garden-bee-carrier" id="gardenBeeCarrier" aria-hidden="true">
+            <svg class="garden-bee-carrier__svg" viewBox="0 0 76 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse class="garden-bee-wing garden-bee-wing--back" cx="35" cy="18" rx="11" ry="15" transform="rotate(-18 35 18)" fill="rgba(255,247,232,0.82)" stroke="#D98B16" stroke-width="1.3" />
+              <ellipse class="garden-bee-wing garden-bee-wing--front" cx="27" cy="21" rx="9.5" ry="14" transform="rotate(14 27 21)" fill="rgba(255,247,232,0.9)" stroke="#D98B16" stroke-width="1.3" />
+              <path d="M13 35 L7 36" stroke="#321C16" stroke-width="2.4" stroke-linecap="round" />
+              <ellipse cx="29" cy="35" rx="16" ry="11.5" fill="#F5B82E" stroke="#321C16" stroke-width="2" />
+              <path d="M21 24.5 C24 31 24 39 21 45.5" stroke="#321C16" stroke-width="3.6" stroke-linecap="round" />
+              <path d="M29 23.5 C32 31 32 39 29 46.5" stroke="#321C16" stroke-width="3.8" stroke-linecap="round" />
+              <path d="M37 25.5 C39.5 31.5 39.5 38.5 37 44.5" stroke="#321C16" stroke-width="3.2" stroke-linecap="round" />
+              <circle cx="47" cy="35" r="8.5" fill="#D98B16" stroke="#321C16" stroke-width="2" />
+              <circle cx="56.5" cy="34" r="6.4" fill="#321C16" />
+              <circle cx="58" cy="31.8" r="1.9" fill="#FFF7E8" />
+              <path d="M59 28 C62 23 66 21 68 21" stroke="#321C16" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M61 30 C65 26 69 26 71 27" stroke="#321C16" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span class="garden-bee-carrier__jar" id="gardenCarrierJar"></span>
+          </div>
+
+          <!-- Extra Discovery Flower Buds (Roam & Tap to inspect garden story details!) -->
+          <div class="garden-detail-bud garden-detail-bud--1">
+            <button type="button" class="garden-bud-btn" aria-expanded="false">
+              <span class="garden-bud-btn__flower" aria-hidden="true">&#10047;</span>
+              <span class="garden-bud-btn__label">Malegaon Harvest</span>
+            </button>
+            <div class="garden-bud-note" hidden>
+              <strong>From Malegaon, India</strong>
+              <p>Pure, untouched nectar collected from wild blossoms around Malegaon with zero additives.</p>
+            </div>
+          </div>
+
+          <div class="garden-detail-bud garden-detail-bud--2">
+            <button type="button" class="garden-bud-btn" aria-expanded="false">
+              <span class="garden-bud-btn__flower" aria-hidden="true">&#11041;</span>
+              <span class="garden-bud-btn__label">Three Jar Sizes</span>
+            </button>
+            <div class="garden-bud-note" hidden>
+              <strong>500g &middot; 250g &middot; 75g</strong>
+              <p>Every jar &mdash; Home, Everyday, or Travel &mdash; holds the exact same raw harvest.</p>
+            </div>
+          </div>
+
+          <div class="garden-detail-bud garden-detail-bud--3">
+            <button type="button" class="garden-bud-btn" aria-expanded="false">
+              <span class="garden-bud-btn__flower" aria-hidden="true">&#10048;</span>
+              <span class="garden-bud-btn__label">Grandfather's Legacy</span>
+            </button>
+            <div class="garden-bud-note" hidden>
+              <strong>Crafted With Patience</strong>
+              <p>Born from our grandfather's passion for bringing honest honey from hive to table.</p>
+            </div>
+          </div>
+
+          <!-- =============================================
+               STOP 1 IN GARDEN: THE HIVE STAND (12%)
+               ============================================= -->
+          <div class="garden-stop garden-stop--hive is-active" data-garden-stop="1" id="gardenHiveVault">
+            <!-- Floating Garden Detail Bubble Above Landmark -->
+            <section class="checkout-pane garden-stop__bubble" id="checkoutStep1" data-pane="1">
+              <div class="garden-bubble__head">
+                <span class="garden-bubble__badge">Stop 1 &middot; Your Hive</span>
+                <h3>Collected Honey Jars</h3>
+              </div>
+              <div class="basket-drawer__items" id="basketItems">
+                <!-- Rendered dynamically by script.js -->
+              </div>
+            </section>
+
+            <!-- Illustrated Wooden Hive Stand + Skep Right on the Grass (No Box!) -->
+            <button type="button" class="garden-landmark-btn" data-stop-trigger="1" aria-label="Inspect Your Hive jars">
+              <div class="garden-hive-stand">
+                <svg class="garden-hive-svg" viewBox="0 0 150 155" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Wooden Stand Legs in Meadow -->
+                  <path d="M40 148 L48 104 M110 148 L102 104" stroke="#6F391D" stroke-width="7" stroke-linecap="round" />
+                  <rect x="30" y="98" width="90" height="10" rx="4" fill="#8C5332" stroke="#321C16" stroke-width="2" />
+                  <!-- Woven Golden Beehive Skep -->
+                  <ellipse cx="75" cy="24" rx="22" ry="9" fill="#F5B82E" stroke="#321C16" stroke-width="2" />
+                  <ellipse cx="75" cy="39" rx="35" ry="11" fill="#E89D1E" stroke="#321C16" stroke-width="2" />
+                  <ellipse cx="75" cy="56" rx="44" ry="12" fill="#D98B16" stroke="#321C16" stroke-width="2" />
+                  <ellipse cx="75" cy="74" rx="46" ry="13" fill="#C47412" stroke="#321C16" stroke-width="2" />
+                  <ellipse cx="75" cy="90" rx="38" ry="10" fill="#A6580E" stroke="#321C16" stroke-width="2" />
+                  <path d="M62 98 V74 C62 64 88 64 88 74 V98 Z" fill="#281923" stroke="#F5B82E" stroke-width="2" />
+                </svg>
+                <div class="garden-hive-vault__cells" id="gardenHiveCells" aria-hidden="true"></div>
+                <span class="garden-signpost" id="gardenHiveCaption">Your Hive &middot; 0 Jars</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- =============================================
+               STOP 2 IN GARDEN: WILDFLOWER MEADOW (37%)
+               ============================================= -->
+          <div class="garden-stop garden-stop--meadow" data-garden-stop="2">
+            <section class="checkout-pane garden-stop__bubble" id="checkoutStep2" data-pane="2" hidden>
+              <div class="garden-bubble__head">
+                <span class="garden-bubble__badge">Stop 2 &middot; Wildflower Meadow</span>
+                <h3>Where should the bee fly?</h3>
+              </div>
+              <p class="garden-bubble__sub">Add your name and delivery city or notes for the Hive to Home owner in Malegaon.</p>
+              <div class="basket-enquiry-fields">
+                <div>
+                  <label for="enquiryCustomerName">Your Name</label>
+                  <input
+                    type="text"
+                    id="enquiryCustomerName"
+                    placeholder="e.g. Aarav Sharma"
+                    autocomplete="name"
+                  />
+                </div>
+                <div>
+                  <label for="enquiryCity">Delivery City / Note</label>
+                  <input
+                    type="text"
+                    id="enquiryCity"
+                    placeholder="e.g. Malegaon / Nashik / Pune"
+                  />
+                </div>
+              </div>
+            </section>
+
+            <button type="button" class="garden-landmark-btn" data-stop-trigger="2" aria-label="Roam to Wildflower Meadow for delivery details">
+              <div class="garden-meadow-cluster">
+                <svg class="garden-meadow-sign-svg" viewBox="0 0 155 145" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Wooden Signpost -->
+                  <rect x="73" y="46" width="10" height="92" rx="3" fill="#6F391D" stroke="#321C16" stroke-width="2" />
+                  <path d="M30 46 H122 L134 60 L122 74 H30 Z" fill="#FFF2D6" stroke="#321C16" stroke-width="2.2" stroke-linejoin="round" />
+                  <text x="76" y="64" text-anchor="middle" fill="#321C16" font-size="11" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">MEADOW</text>
+                  <!-- Blooming Flowers Around Post -->
+                  <path d="M44 138 C36 112, 32 98, 28 84" stroke="#5A7D32" stroke-width="3.5" stroke-linecap="round" />
+                  <circle cx="28" cy="84" r="11" fill="#FFF7E8" /><circle cx="28" cy="84" r="5" fill="#F5B82E" />
+                  <path d="M114 138 C122 114, 128 102, 134 90" stroke="#6B913B" stroke-width="3.5" stroke-linecap="round" />
+                  <circle cx="134" cy="90" r="10" fill="#FFD1DC" /><circle cx="134" cy="90" r="4.5" fill="#F5B82E" />
+                  <circle cx="56" cy="126" r="9" fill="#F5B82E" /><circle cx="56" cy="126" r="4" fill="#B85C13" />
+                </svg>
+                <span class="garden-signpost">Delivery Details</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- =============================================
+               STOP 3 IN GARDEN: BLOSSOM GARDEN GATE (63%)
+               ============================================= -->
+          <div class="garden-stop garden-stop--gate" data-garden-stop="3">
+            <section class="checkout-pane garden-stop__bubble" id="checkoutStep3" data-pane="3" hidden>
+              <div class="garden-bubble__head">
+                <span class="garden-bubble__badge">Stop 3 &middot; Garden Gate</span>
+                <h3>Review Your Enquiry</h3>
+              </div>
+              <pre class="checkout-review-preview" id="checkoutReviewPreview"></pre>
+            </section>
+
+            <button type="button" class="garden-landmark-btn" data-stop-trigger="3" aria-label="Roam to Garden Gate to review order">
+              <div class="garden-gate-arch">
+                <svg class="garden-gate-svg" viewBox="0 0 165 155" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Wooden Garden Arch & Open Picket Gate -->
+                  <path d="M36 146 V68 C36 28 129 28 129 68 V146" stroke="#6F391D" stroke-width="10" stroke-linecap="round" />
+                  <path d="M36 146 V68 C36 28 129 28 129 68 V146" stroke="#D9A85B" stroke-width="3" stroke-linecap="round" />
+                  <!-- Left & Right Swing Gate Doors -->
+                  <rect x="44" y="88" width="32" height="52" rx="3" fill="#FFF2D6" stroke="#321C16" stroke-width="2" />
+                  <path d="M54 88 V140 M66 88 V140 M44 108 H76 M44 126 H76" stroke="#8C5332" stroke-width="2" />
+                  <rect x="89" y="88" width="32" height="52" rx="3" fill="#FFF2D6" stroke="#321C16" stroke-width="2" />
+                  <path d="M99 88 V140 M111 88 V140 M89 108 H121 M89 126 H121" stroke="#8C5332" stroke-width="2" />
+                  <!-- Climbing Blossoms on Arch -->
+                  <circle cx="44" cy="48" r="9" fill="#FFD1DC" /><circle cx="44" cy="48" r="4" fill="#F5B82E" />
+                  <circle cx="82" cy="30" r="10" fill="#FFF7E8" /><circle cx="82" cy="30" r="4.5" fill="#F5B82E" />
+                  <circle cx="120" cy="48" r="9" fill="#F5B82E" /><circle cx="120" cy="48" r="4" fill="#B85C13" />
+                </svg>
+                <span class="garden-signpost">Garden Gate</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- =============================================
+               STOP 4 IN GARDEN: STORYBOOK COTTAGE HOME (87%)
+               ============================================= -->
+          <div class="garden-stop garden-stop--home" data-garden-stop="4">
+            <section class="checkout-pane garden-stop__bubble garden-stop__bubble--home" id="checkoutStep4" data-pane="4" hidden>
+              <div class="garden-bubble__head">
+                <span class="garden-bubble__badge">Stop 4 &middot; Your Home</span>
+                <h3>Bee Arrived at Doorstep!</h3>
+              </div>
+              <p class="garden-bubble__sub">
+                Your order enquiry goes straight to the owner on WhatsApp (<strong>+91 7588825725</strong>) to confirm availability and delivery.
+              </p>
+              <div class="basket-whatsapp-config" id="whatsappPlaceholderNote" hidden>
+                Owner WhatsApp number is not yet configured (placeholder mode). You can copy your formatted order enquiry below or configure <code>BUSINESS_CONFIG.whatsappNumber</code> in <code>script.js</code>.
+              </div>
+              <p class="basket-drawer__feedback" id="basketFeedback" role="status" aria-live="polite"></p>
+              <div class="dev-step-actions">
+                <button type="button" class="dev-step-notify" id="devNotifyStepBtn">
+                  Send Live Order Update to Developer (+91 9079230204) &rarr;
+                </button>
+                <button type="button" class="dev-step-log-link" id="openDevTrackerFromStepBtn">
+                  View Live Order Movement Log
+                </button>
+              </div>
+            </section>
+
+            <!-- Animated Illustrated Cottage Sitting Directly on Meadow Grass (NO box around house!) -->
+            <button type="button" class="garden-landmark-btn garden-home-card" id="gardenHomeCard" data-stop-trigger="4" aria-label="Roam to Your Home cottage">
+              <div class="garden-house-illustration" aria-hidden="true">
+                <svg class="garden-house-svg" viewBox="0 0 210 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle class="house-smoke house-smoke--1" cx="154" cy="24" r="6" fill="rgba(255,247,232,0.78)" />
+                  <circle class="house-smoke house-smoke--2" cx="160" cy="14" r="8" fill="rgba(255,247,232,0.58)" />
+                  <rect x="142" y="28" width="22" height="36" rx="3" fill="#8C5332" stroke="#321C16" stroke-width="2" />
+                  <rect x="34" y="68" width="142" height="68" rx="6" fill="#FFF2D6" stroke="#321C16" stroke-width="2.5" />
+                  <path d="M18 74 L105 18 L192 74 Z" fill="#B85C13" stroke="#321C16" stroke-width="2.5" stroke-linejoin="round" />
+                  <path d="M30 70 L105 24 L180 70" stroke="#F5B82E" stroke-width="3" stroke-linecap="round" />
+                  <polygon points="105,36 117,43 117,57 105,64 93,57 93,43" fill="#F5B82E" stroke="#321C16" stroke-width="2" />
+                  <path d="M90 136 V96 C90 85 120 85 120 96 V136 Z" fill="#6F391D" stroke="#321C16" stroke-width="2.5" />
+                  <circle cx="113" cy="114" r="2.5" fill="#F5B82E" />
+                  <rect class="house-window" x="48" y="88" width="28" height="26" rx="4" fill="#D99B38" stroke="#321C16" stroke-width="2" />
+                  <path d="M62 88 V114 M48 101 H76" stroke="#321C16" stroke-width="1.8" />
+                  <rect class="house-window" x="134" y="88" width="28" height="26" rx="4" fill="#D99B38" stroke="#321C16" stroke-width="2" />
+                  <path d="M148 88 V114 M134 101 H162" stroke="#321C16" stroke-width="1.8" />
+                  <rect x="44" y="114" width="36" height="8" rx="2" fill="#5A7D32" stroke="#321C16" stroke-width="1.5" />
+                  <circle cx="52" cy="112" r="4" fill="#FFF7E8" /><circle cx="62" cy="111" r="4.5" fill="#F5B82E" /><circle cx="72" cy="112" r="4" fill="#FFD1DC" />
+                  <rect x="130" y="114" width="36" height="8" rx="2" fill="#5A7D32" stroke="#321C16" stroke-width="1.5" />
+                  <circle cx="138" cy="112" r="4" fill="#FFD1DC" /><circle cx="148" cy="111" r="4.5" fill="#F5B82E" /><circle cx="158" cy="112" r="4" fill="#FFF7E8" />
+                  <circle class="house-lantern-glow" cx="129" cy="83" r="6" fill="#FFE082" stroke="#321C16" stroke-width="1.5" />
+                </svg>
+              </div>
+              <span class="garden-signpost garden-signpost--home">Your Home</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Floating Meadow Control Strip (Leaves the entire garden visible!) -->
+      <footer class="garden-bottom-bar" id="basketFooter">
+        <div class="garden-bottom-bar__meta">
+          <button type="button" class="garden-roam-nudge" id="gardenRoamLeftBtn" aria-label="Roam left in garden">&lsaquo;</button>
+          <div class="basket-summary">
+            <span id="gardenFlightStatus">Roam the garden or tap any landmark</span>
+            <strong id="basketTotalJars">0 Jars</strong>
+          </div>
+          <button type="button" class="garden-roam-nudge" id="gardenRoamRightBtn" aria-label="Roam right in garden">&rsaquo;</button>
+        </div>
+
+        <div class="basket-drawer__actions" id="checkoutActions">
+          <button type="button" class="btn btn--ghost" id="checkoutPrevBtn" hidden>
+            &larr; Back
+          </button>
+          <button type="button" class="btn btn--primary" id="checkoutNextBtn">
+            Fly Into Meadow &rarr;
+          </button>
+          <button type="button" class="btn btn--primary" id="whatsappEnquiryBtn" hidden>
+            Send Order to Home (WhatsApp)
+          </button>
+          <button type="button" class="btn btn--ghost" id="copyEnquiryBtn" hidden>
+            Copy Summary
+          </button>
+        </div>
+      </footer>
+    </div>
+  </aside>
+
+  <!-- Product Detail Quick Modal -->
+  <div
+    class="product-modal"
+    id="productModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="productModalTitle"
+    hidden
+  >
+    <div class="product-modal__backdrop" id="productModalBackdrop"></div>
+    <div class="product-modal__card">
+      <button type="button" class="product-modal__close" id="productModalClose" aria-label="Close product details">
+        &times;
+      </button>
+      <div class="product-modal__media">
+        <img src="assets/jar-500g.png" alt="" id="productModalImg" />
+      </div>
+      <div class="product-modal__info">
+        <span class="product-modal__weight" id="productModalWeight">500g</span>
+        <h3 class="product-modal__title" id="productModalTitle">The Home Jar</h3>
+        <p class="product-modal__badge-note" id="productModalDisplayNote"></p>
+        <p class="product-modal__desc" id="productModalDesc"></p>
+        <div class="product-modal__meta">
+          <div>
+            <span>Origin</span>
+            <strong>Malegaon, India</strong>
+          </div>
+          <div>
+            <span>Price</span>
+            <strong id="productModalPrice">&#8377;500</strong>
+          </div>
+        </div>
+        <div class="product-modal__controls">
+          <div class="qty-stepper">
+            <button type="button" id="modalQtyMinus" aria-label="Decrease quantity">&minus;</button>
+            <span id="modalQtyVal">1</span>
+            <button type="button" id="modalQtyPlus" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="btn btn--primary" id="modalAddToBasketBtn">
+            ADD TO HIVE
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Developer Live Order Updates & Movement Tracker Modal -->
+  <div
+    class="dev-modal"
+    id="devTrackerModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="devModalTitle"
+    hidden
+  >
+    <div class="dev-modal__backdrop" id="devModalBackdrop"></div>
+    <div class="dev-modal__card">
+      <div class="dev-modal__head">
+        <div>
+          <span class="dev-modal__eyebrow">Live Order Routing &amp; Movement Monitor</span>
+          <h3 class="dev-modal__title" id="devModalTitle">Website Maker Order Updates</h3>
+        </div>
+        <button type="button" class="dev-modal__close" id="devModalCloseBtn" aria-label="Close developer monitor">&times;</button>
+      </div>
+
+      <div class="dev-modal__routes">
+        <div class="dev-route-pill">
+          <span>Owner Orders</span>
+          <strong>+91 7588825725</strong>
+        </div>
+        <div class="dev-route-pill dev-route-pill--dev">
+          <span>Developer Updates</span>
+          <strong>+91 9079230204</strong>
+        </div>
+        <div class="dev-route-pill">
+          <span>Live Status</span>
+          <strong id="devCurrentStageBadge">Stop 1 &middot; Your Hive</strong>
+        </div>
+      </div>
+
+      <p class="dev-modal__note">
+        Tracks every order movement (Hive &rarr; Meadow &rarr; Gate &rarr; Home &rarr; WhatsApp Dispatch). Send any live snapshot directly to your developer WhatsApp (<strong>+91 9079230204</strong>).
+      </p>
+
+      <div class="dev-modal__feed" id="devOrderEventsFeed" aria-live="polite">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+
+      <div class="dev-modal__footer">
+        <button type="button" class="btn btn--ghost dev-modal__clear" id="devClearLogBtn">
+          Clear Log
+        </button>
+        <button type="button" class="btn btn--primary" id="devWhatsappSendBtn">
+          Send Movement Update to +91 9079230204
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP & ScrollTrigger (progressive enhancement) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
